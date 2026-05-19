@@ -137,7 +137,8 @@ Pipeline stages:
               
 1. Login Page:
 
-         <img width="1246" height="573" alt="image" src="https://github.com/user-attachments/assets/c5cf5248-fbac-4de8-8501-8c8a684adbcf" />
+         ## Login Page
+               ![Login](./screenshots/login.png)
 
  
 
