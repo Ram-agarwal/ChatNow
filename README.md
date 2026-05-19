@@ -36,43 +36,109 @@ Features:
  
 
  Project Architecture
-   - Frontend communicates with backend using REST APIs and WebSockets
-   - Backend handles authentication, messaging, and business logic
-   - MongoDB stores users and chat data
-   - Socket.io enables real-time communication
+  Client Browser
+       │
+       ▼
+    Nginx
+       │
+ ┌─────────────┐
+ │             │
+ ▼             ▼
+Frontend     Backend
+(React)     (Node.js)
+                  │
+                  ▼
+              MongoDB
 
   
+Architecture Flow
+   Frontend communicates with backend using REST APIs and Socket.io
+   Backend manages authentication, messaging, and business logic
+   MongoDB stores user and message data
+   Socket.io enables bidirectional real-time communication
+   Kubernetes orchestrates all containers
+   GitHub Actions automates CI/CD pipeline
 
-
-
+Folder Structure:
+    ChatNow/
+│
+├── frontend/
+├── backend/
+├── nginx/
+├── k8s/
+├── .github/workflows/
+├── docker-compose.yml
+└── README.md
 
 Setup Instructions:
-  - git clone <your-repo-link>
-  - cd ChatNow
+  git clone https://github.com/Ram-agarwal/ChatNow.git
+  cd ChatNow
 
 Setup Environment Variables
  
- - - - Create .env file in backend:
+ - - - Create .env file :
 
-  - MONGODB_URI=mongodb://mongoadmin:secret@mongodb:27017/dbname?authSource=admin
-  - JWT_SECRET=your_jwt_secret_key
-  - PORT=5001
+MONGODB_URI=mongodb://mongoadmin:secret@mongodb:27017/dbname?authSource=admin
+JWT_SECRET=HB8Z+B8lmclJse0DZbjlmoWvnYQvw6jBNdg6VvIlU0k=
+PORT=5001
 
-Note: 
-  - Replace `your_jwt_secret_key` with a strong secret key of your choice.
+Run Project Using Docker
+       Build & Start Containers: docker-compose up -d --build
 
-Run with Docker:
-  - docker-compose up -d --build
+Check Running Containers: docker ps
+Stop Containers: docker-compose down
 
-Access app:
-  - http://localhost
+Access Application
+        Service	URL
+        Frontend	http://localhost
+Backend API	http://localhost:5001
+Docker Commands
+    - - -  Build Images
+    - - -  docker-compose build
+    - - -  View Logs
+    - - -  docker-compose logs -f
+    - - -  Restart Services
+    - - -  docker-compose restart
+Check Docker Compose Config: docker compose config
+Container Health Check: docker ps --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"
 
-API Endpoint:
-  - http://localhost:5001
 
 
-Future Improvements:
- - CI/CD pipeline integration
- - Kubernetes deployment
- - Group chat feature
- - Media sharing
+Kubernetes Deployment
+
+Namespace used: chatnow
+
+Kubernetes Commands:
+    - -  Create Namespace: kubectl create namespace chatnow
+
+ Apply All Kubernetes Files:  kubectl apply -f k8s/ -n chatnow
+
+ Get All Resources:  kubectl get all -n chatnow
+
+
+CI/CD Pipeline
+
+GitHub Actions pipeline automatically performs:
+
+OWASP dependency scanning
+Docker image build
+Kubernetes deployment
+Automated workflow execution on push
+
+Pipeline stages:  
+             - - - Code Push
+                      ↓
+                  OWASP Scan
+                      ↓
+                 Docker Build
+                      ↓
+              Deploy to Kubernetes
+
+              
+1. Login Page:
+
+         <img width="1246" height="573" alt="image" src="https://github.com/user-attachments/assets/c5cf5248-fbac-4de8-8501-8c8a684adbcf" />
+
+ 
+
+
