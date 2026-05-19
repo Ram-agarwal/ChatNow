@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 ChatNow - Real-Time Chat Application
 
 Overview
