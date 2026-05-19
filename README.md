@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 ChatNow - Real-Time Chat Application
 
 Overview
@@ -143,3 +144,125 @@ Pipeline stages:
  
 
 
+=======
+# ChatNow - Real-Time Chat Application
+
+A full-stack real-time chat application built using MERN Stack, Docker, Kubernetes, and GitHub Actions CI/CD.
+
+---
+
+# Features
+
+- Real-time messaging using Socket.io
+- JWT Authentication
+- Online/Offline User Status
+- Responsive UI
+- Dockerized Application
+- Kubernetes Deployment
+- GitHub Actions CI/CD Pipeline
+
+---
+
+# Tech Stack
+
+## Frontend
+- React.js
+- Zustand
+- CSS
+
+## Backend
+- Node.js
+- Express.js
+- Socket.io
+
+## Database
+- MongoDB
+
+## DevOps
+- Docker
+- Kubernetes
+- Nginx
+- GitHub Actions
+
+---
+
+# Application Screenshots
+
+## Login Page
+![Login](./screenshots/login.png)
+
+---
+
+## Register Page
+![Register](./screenshots/register.png)
+
+---
+
+## Chat Interface
+![Chat](./screenshots/chat.png)
+
+---
+
+## Profile Settings
+![Profile](./screenshots/profile.png)
+
+---
+
+
+---
+
+## Kubernetes Output
+![Kubernetes](./screenshots/k8s-output.png)
+
+---
+
+# Docker Setup
+
+```bash
+docker-compose up -d --build
+```
+
+---
+
+# Kubernetes Commands
+
+## Create Namespace
+
+```bash
+kubectl create namespace chatnow
+```
+
+## Apply Kubernetes Files
+
+```bash
+kubectl apply -f k8s/ -n chatnow
+```
+
+## Check Pods
+
+```bash
+kubectl get pods -n chatnow
+```
+
+## Check Services
+
+```bash
+kubectl get svc -n chatnow
+```
+
+---
+
+# CI/CD Pipeline
+
+Pipeline Stages:
+
+- OWASP Scan
+- Docker Build
+- Kubernetes Deployment
+
+---
+
+# Author
+
+Ram Agarwal
+>>>>>>> 7a54f43 ( Add now file)
